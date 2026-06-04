@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete HTML Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+        
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        fieldset {
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        
+        legend {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 1.1em;
+            padding: 0 10px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        input[type="text"],
+        input[type="password"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="date"],
+        input[type="time"],
+        input[type="datetime-local"],
+        input[type="month"],
+        input[type="week"],
+        input[type="url"],
+        input[type="search"],
+        input[type="color"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="password"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus,
+        input[type="time"]:focus,
+        input[type="datetime-local"]:focus,
+        input[type="month"]:focus,
+        input[type="week"]:focus,
+        input[type="url"]:focus,
+        input[type="search"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+        
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .radio-group label,
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            margin: 0;
+            cursor: pointer;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            margin-bottom: 12px;
+        }
+        
+        input[type="file"] {
+            padding: 8px;
+            margin-bottom: 12px;
+        }
+        
+        input[type="color"] {
+            height: 40px;
+            cursor: pointer;
+        }
+        
+        progress,
+        meter {
+            width: 100%;
+            height: 25px;
+            margin-bottom: 12px;
+        }
+        
+        .output-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        
+        output {
+            padding: 8px 12px;
+            background: #667eea;
+            color: white;
+            border-radius: 4px;
+            font-weight: 600;
+            min-width: 50px;
+            text-align: center;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        input[type="submit"],
+        input[type="reset"],
+        input[type="button"],
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        input[type="submit"],
+        button[type="submit"] {
+            background: #667eea;
+            color: white;
+        }
+        
+        input[type="submit"]:hover,
+        button[type="submit"]:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        input[type="reset"] {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        input[type="reset"]:hover {
+            background: #d97706;
+            transform: translateY(-2px);
+        }
+        
+        input[type="button"],
+        button[type="button"] {
+            background: #10b981;
+            color: white;
+        }
+        
+        input[type="button"]:hover,
+        button[type="button"]:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+        
+        br {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .radio-group,
+            .checkbox-group,
+            .button-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            select[multiple] {
+                min-height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>HTML Form with All Form Tags & Input Types</h1>
+
+        <form action="#" method="post">
+
+            <!-- Personal Information Section -->
+            <fieldset>
+                <legend>Personal Information</legend>
+
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" placeholder="Enter username" required>
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+                <label for="mobile">Mobile:</label>
+                <input type="tel" id="mobile" name="mobile" placeholder="0123456789" pattern="[0-9]{7,15}" required>
+
+                <label for="age">Age:</label>
+                <input type="number" id="age" name="age" min="0" max="120">
+
+                <label for="doj">Date of Joining:</label>
+                <input type="date" id="doj" name="date_of_joining">
+
+                <label for="tob">Time of Birth:</label>
+                <input type="time" id="tob" name="time_of_birth">
+
+                <label for="portfolio">Portfolio Link:</label>
+                <input type="url" id="portfolio" name="portfolio" placeholder="https://your-portfolio.example">
+
+                <label>Skills:</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="skills" value="HTML"> HTML</label>
+                    <label><input type="checkbox" name="skills" value="CSS"> CSS</label>
+                    <label><input type="checkbox" name="skills" value="JavaScript"> JavaScript</label>
+                </div>
+
+                <label>Gender:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="gender" value="Male" required> Male</label>
+                    <label><input type="radio" name="gender" value="Female"> Female</label>
+                    <label><input type="radio" name="gender" value="Other"> Other</label>
+                </div>
+            </fieldset>
+
+            <!-- Text Inputs -->
+            <fieldset>
+                <legend>Basic Inputs</legend>
+
+                <label for="fullname">Text (Full Name):</label>
+                <input type="text" id="fullname" name="fullname">
+
+                <label for="search">Search:</label>
+                <input type="search" id="search" name="search" placeholder="Search...">
+            </fieldset>
+
+            <!-- Date & Time Inputs -->
+            <fieldset>
+                <legend>Date and Time</legend>
+
+                <label for="date">Date:</label>
+                <input type="date" id="date" name="date">
+
+                <label for="time">Time:</label>
+                <input type="time" id="time" name="time">
+
+                <label for="datetime">DateTime Local:</label>
+                <input type="datetime-local" id="datetime" name="datetime">
+
+                <label for="month">Month:</label>
+                <input type="month" id="month" name="month">
+
+                <label for="week">Week:</label>
+                <input type="week" id="week" name="week">
+            </fieldset>
+
+            <!-- Selection Inputs -->
+            <fieldset>
+                <legend>Selection Controls</legend>
+
+                <label>Range (0-100):</label>
+                <input type="range" min="0" max="100" name="range">
+
+                <label for="colorpicker">Color:</label>
+                <input type="color" id="colorpicker" name="color">
+            </fieldset>
+
+            <!-- File Upload -->
+            <fieldset>
+                <legend>File Upload</legend>
+
+                <label for="fileupload">Upload File:</label>
+                <input type="file" id="fileupload" name="fileupload">
+            </fieldset>
+
+            <!-- Textarea -->
+            <fieldset>
+                <legend>Comments</legend>
+
+                <label for="address">Address:</label>
+                <textarea id="address" name="address" rows="5" cols="40" placeholder="Enter your address..."></textarea>
+            </fieldset>
+
+            <!-- Select Dropdown -->
+            <fieldset>
+                <legend>Select Options</legend>
+
+                <label for="country">Country:</label>
+                <select id="country" name="country">
+                    <option>Select a Country</option>
+                    <option>India</option>
+                    <option>USA</option>
+                    <option>UK</option>
+                    <option>Canada</option>
+                </select>
+
+                <label for="languages">Languages (Multiple Select):</label>
+                <select id="languages" name="languages" multiple>
+                    <option>Python</option>
+                    <option>Java</option>
+                    <option>C++</option>
+                    <option>JavaScript</option>
+                </select>
+            </fieldset>
+
+            <!-- Datalist -->
+            <fieldset>
+                <legend>Datalist Example</legend>
+
+                <label for="browser">Choose Browser:</label>
+                <input list="browsers" id="browser" name="browser" placeholder="Type or select...">
+
+                <datalist id="browsers">
+                    <option value="Chrome">
+                    <option value="Firefox">
+                    <option value="Edge">
+                    <option value="Safari">
+                </datalist>
+            </fieldset>
+
+            <!-- Progress and Meter -->
+            <fieldset>
+                <legend>Progress & Meter</legend>
+
+                <label for="progress">Progress (70%):</label>
+                <progress id="progress" value="70" max="100"></progress>
+
+                <label for="meter">Meter (8/10):</label>
+                <meter id="meter" value="8" min="0" max="10"></meter>
+            </fieldset>
+
+            <!-- Output -->
+            <fieldset>
+                <legend>Output Example</legend>
+
+                <div class="output-section">
+                    <input type="number" id="num1" name="num1" value="10">
+                    <span>+</span>
+                    <input type="number" id="num2" name="num2" value="20">
+                    <span>=</span>
+                    <output id="result" name="result">30</output>
+                </div>
+            </fieldset>
+
+            <!-- Hidden Input -->
+            <input type="hidden" name="userid" value="101">
+
+            <!-- Buttons -->
+            <fieldset>
+                <legend>Buttons</legend>
+
+                <div class="button-group">
+                    <input type="submit" value="Submit">
+                    <input type="reset" value="Reset">
+                    <input type="button" value="Click Me">
+                    <button type="button">Normal Button</button>
+                    <button type="submit">Submit Button</button>
+                </div>
+            </fieldset>
+
+        </form>
+    </div>
+</body>
+</html>
